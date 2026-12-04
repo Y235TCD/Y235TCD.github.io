@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Youssouf Saleh Ben Haliki | Data Science · Pilotage ALM</title>
+  <meta name="description" content="Youssouf Saleh Ben Haliki – étudiant en Master 2 MASERATI Data Science (UPEC), alternant chargé de pilotage financier ALM au Groupe AFD. Python, R, SAS, SQL, économétrie, séries temporelles, machine learning.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    :root {
+      --blue: #1d6fa5;        /* bleu des titres du CV */
+      --blue-dark: #134b70;
+      --sky: #eef6fc;         /* fond bleu ciel */
+      --sky-2: #d6eaf8;       /* bordures / puces */
+      --text: #1f2933;
+      --muted: #5b6b7a;
+      --white: #ffffff;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- Navigation ---------- */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,.92); backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--sky-2);
+    }
+    nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
+    nav .brand { font-weight: 700; color: var(--blue-dark); }
+    nav ul { display: flex; gap: 22px; list-style: none; font-size: 14px; }
+    nav ul a { color: var(--muted); }
+    nav ul a:hover { color: var(--blue); text-decoration: none; }
+
+    /* ---------- En-tête ---------- */
+    header {
+      background: linear-gradient(180deg, var(--sky) 0%, var(--white) 100%);
+      padding: 64px 0 40px; text-align: center;
+    }
+    header h1 { font-size: 40px; letter-spacing: .5px; color: var(--blue); font-weight: 700; }
+    header .role { font-size: 18px; color: var(--text); margin-top: 6px; }
+    .contacts {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px;
+      margin-top: 18px; font-size: 15px; color: var(--muted);
+    }
+    .contacts i { color: var(--blue); margin-right: 6px; }
+    .contacts a { color: var(--text); }
+    .actions { margin-top: 26px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 15px;
+      border: 1.5px solid var(--blue);
+    }
+    .btn:hover { text-decoration: none; }
+    .btn-solid { background: var(--blue); color: var(--white); }
+    .btn-solid:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+    .btn-outline { color: var(--blue); background: var(--white); }
+    .btn-outline:hover { background: var(--sky); }
+
+    /* Chiffres clés */
+    .facts {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 36px; text-align: left;
+    }
+    .fact {
+      background: var(--white); border: 1px solid var(--sky-2); border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .fact-link { display: block; transition: border-color .15s, box-shadow .15s; }
+    .fact-link:hover { text-decoration: none; border-color: var(--blue); box-shadow: 0 4px 14px rgba(29,111,165,.08); }
+    .fact .k { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); }
+    .fact .v { font-weight: 600; color: var(--blue-dark); margin-top: 2px; }
+
+    /* ---------- Sections ---------- */
+    section { padding: 44px 0 8px; }
+    h2 {
+      font-size: 20px; text-transform: uppercase; letter-spacing: 1px; color: var(--blue);
+      border-bottom: 2px solid var(--blue); padding-bottom: 6px; margin-bottom: 22px;
+    }
+    .lead { font-size: 17px; }
+    .lead + .lead { margin-top: 10px; }
+
+    /* Logos */
+    .logo {
+      width: 48px; height: 48px; flex: 0 0 48px; border-radius: 10px;
+      background: var(--white); border: 1px solid var(--sky-2);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      font-weight: 700; font-size: 13px; color: var(--blue);
+    }
+    .logo img { width: 40px; height: 40px; object-fit: contain; }
+    .logo.icon i { font-size: 20px; color: var(--blue); }
+
+    /* Expérience */
+    .xp {
+      display: flex; gap: 18px; padding: 4px 0 18px;
+      border-bottom: 1px solid var(--sky-2);
+    }
+    .xp-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; }
+    .xp h3 { font-size: 18px; }
+    .xp .org { color: var(--blue-dark); font-weight: 600; }
+    .date { color: var(--muted); font-size: 14px; white-space: nowrap; }
+    .xp ul { margin: 10px 0 0 18px; }
+    .xp .sub { margin-top: 14px; font-size: 13px; text-transform: uppercase; letter-spacing: .6px; color: var(--blue); font-weight: 600; }
+    .xp .sub + ul { margin-top: 4px; }
+    .xp li { margin-top: 4px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .tag {
+      font-size: 13px; padding: 3px 10px; border-radius: 999px;
+      background: var(--white); border: 1px solid var(--sky-2); color: var(--blue-dark);
+    }
+    .other-xp { margin-top: 14px; }
+    .row {
+      display: flex; align-items: center; gap: 14px; padding: 10px 4px;
+      border-bottom: 1px solid var(--sky);
+    }
+    .row .grow { flex: 1; }
+    .row .logo { width: 46px; height: 46px; flex-basis: 46px; }
+    .row .logo img { width: 40px; height: 40px; }
+
+    /* Compétences */
+    .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .skill {
+      border: 1px solid var(--sky-2); border-radius: var(--radius); padding: 16px 18px;
+    }
+    .skill h3 { font-size: 15px; color: var(--blue-dark); display: flex; align-items: center; gap: 8px; }
+    .skill h3 i { color: var(--blue); width: 18px; }
+    .skill .tags { margin-top: 10px; }
+    .skill .tag { background: var(--sky); border-color: transparent; }
+
+    /* Projets */
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .project {
+      border: 1px solid var(--sky-2); border-radius: var(--radius); padding: 18px;
+      display: flex; flex-direction: column; transition: border-color .15s, box-shadow .15s;
+    }
+    .project:hover { border-color: var(--blue); box-shadow: 0 4px 14px rgba(29,111,165,.08); }
+    .project .meta { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--blue); font-weight: 600; }
+    .project h3 { font-size: 16px; margin-top: 4px; }
+    .project p { font-size: 14.5px; color: var(--muted); margin-top: 8px; flex: 1; }
+    .project .result { color: var(--text); font-weight: 500; }
+    .project a.more { margin-top: 12px; font-size: 14px; font-weight: 600; }
+    .center { text-align: center; margin-top: 20px; }
+
+    /* Certifications */
+    .certs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .cert {
+      background: var(--sky); border-radius: var(--radius); padding: 18px 16px;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+    }
+    .cert h3 { font-size: 15px; }
+    .cert .by { font-size: 13px; color: var(--muted); }
+    .badge {
+      font-size: 12px; font-weight: 600; color: var(--blue-dark); background: var(--white);
+      border-radius: 999px; padding: 2px 10px; border: 1px solid var(--sky-2);
+    }
+
+    .cert-list { list-style: none; }
+    .cert-list li { display: flex; align-items: center; gap: 14px; padding: 12px 4px; border-bottom: 1px solid var(--sky); }
+    .cert-list li .grow { flex: 1; }
+    .cert-list .by { color: var(--muted); }
+    .cert-list .logo { width: 46px; height: 46px; flex-basis: 46px; }
+    .cert-list .logo img { width: 40px; height: 40px; }
+
+    /* Formation */
+    .edu .row { align-items: flex-start; padding: 14px 4px; }
+    .edu h3 { font-size: 15.5px; }
+    .edu .school { color: var(--blue-dark); font-size: 14.5px; }
+    .edu .keys-title { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--blue); font-weight: 600; margin-top: 8px; }
+    .edu .keys { display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; margin: 4px 0 0 18px; font-size: 14px; color: var(--muted); }
+    .edu .keys li { margin-top: 2px; }
+
+    /* Pied de page */
+    footer {
+      margin-top: 56px; padding: 28px 0; background: var(--sky); text-align: center;
+      font-size: 14px; color: var(--muted);
+    }
+    footer .contacts { margin-top: 0; margin-bottom: 8px; }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 760px) {
+      nav ul { display: none; }
+      header { padding: 44px 0 28px; }
+      header h1 { font-size: 30px; }
+      .facts { grid-template-columns: repeat(2, 1fr); }
+      .skills, .projects { grid-template-columns: 1fr; }
+      .certs { grid-template-columns: 1fr; }
+      .xp { flex-direction: column; }
+      .edu .keys { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav>
+    <div class="wrap">
+      <a class="brand" href="#top">Y. Saleh Ben Haliki</a>
+      <ul>
+        <li><a href="#profil">Profil</a></li>
+        <li><a href="#experience">Expérience</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#formation">Formation</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== EN-TÊTE ===== -->
+  <header id="top">
+    <div class="wrap">
+      <h1>Youssouf Saleh Ben Haliki</h1>
+      <p class="role">Étudiant en Data Science · Alternant chargé de pilotage financier ALM – Groupe AFD</p>
+
+      <div class="contacts">
+        <span><i class="fa-solid fa-location-dot"></i>Créteil (94), France</span>
+        <a href="mailto:youssoufsalehhaliki@gmail.com"><i class="fa-solid fa-envelope"></i>youssoufsalehhaliki@gmail.com</a>
+        <a href="https://www.linkedin.com/in/youssouf-saleh-ben-haliki-a02564257" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i>LinkedIn</a>
+        <a href="https://github.com/Y235TCD" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i>GitHub</a>
+      </div>
+
+      <div class="facts">
+        <div class="fact"><div class="k">Formation</div><div class="v">M2 MASERATI Data Science</div></div>
+        <div class="fact"><div class="k">Alternance</div><div class="v">Pilotage ALM · Groupe AFD</div></div>
+        <div class="fact"><div class="k">Langages</div><div class="v">Python · R · SAS · SQL</div></div>
+        <a class="fact fact-link" href="#certifications"><div class="k">Certifications <i class="fa-solid fa-arrow-down"></i></div><div class="v">3 × Dataiku · TOEIC 890</div></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ===== PROFIL ===== -->
+    <section id="profil">
+      <h2>Profil</h2>
+      <p class="lead">
+        Étudiant en <strong>Master 2 MASERATI Data Science</strong> à l’Université Paris-Est Créteil et alternant
+        <strong>chargé de pilotage financier ALM au Groupe AFD</strong>, je développe une double compétence en
+        modélisation quantitative et en analyse des risques financiers.
+      </p>
+      <p class="lead">
+        Économétrie, séries temporelles, machine learning et finance de marché : je transforme des données en
+        indicateurs et en modèles utiles à la décision, avec Python, R, SAS et SQL.
+      </p>
+    </section>
+
+    <!-- ===== EXPÉRIENCE ===== -->
+    <section id="experience">
+      <h2>Expérience professionnelle</h2>
+
+      <article class="xp">
+        <div class="logo" data-initials="AFD"><img src="logos/afd.png" data-web="https://www.google.com/s2/favicons?domain=afd.fr&sz=128" alt="Logo Groupe AFD"></div>
+        <div>
+          <div class="xp-head">
+            <div>
+              <h3>Alternant – Chargé de pilotage financier ALM</h3>
+              <div class="org">Groupe AFD (Agence française de développement) · Paris</div>
+            </div>
+            <span class="date">Sept. 2026 – aujourd’hui</span>
+          </div>
+          <div class="sub">Modélisation des décaissements</div>
+          <ul>
+            <li>Mise à jour des <strong>modèles ALM de décaissement des prêts</strong> en Python.</li>
+            <li>Analyse des chroniques de décaissement et travaux de <strong>classification</strong>.</li>
+          </ul>
+          <div class="sub">Suivi et pilotage ALM</div>
+          <ul>
+            <li>Contribution à la définition et à la mise en œuvre des <strong>stratégies ALM</strong>.</li>
+            <li>Amélioration des <strong>indicateurs et métriques ALM</strong>.</li>
+            <li>Participation à la production des supports du <strong>Comité de Gestion Actif-Passif</strong>.</li>
+            <li>Optimisation des processus et outils de suivi ALM.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">Excel / VBA</span><span class="tag">Modélisation des décaissements</span><span class="tag">Classification</span><span class="tag">ALM</span>
+          </div>
+        </div>
+      </article>
+
+      <div class="other-xp">
+        <div class="row">
+          <div class="logo" data-initials="NOZ"><img src="logos/noz.png" data-web="https://www.google.com/s2/favicons?domain=noz.fr&sz=128" alt="Logo NOZ"></div>
+          <div class="grow"><strong>Employé polyvalent</strong> · Univers NOZ</div>
+          <span class="date">Été 2025</span>
+        </div>
+        <div class="row">
+          <div class="logo" data-initials="ALDI"><img src="logos/aldi.png" data-web="https://www.google.com/s2/favicons?domain=www.aldi.fr&sz=128" alt="Logo ALDI"></div>
+          <div class="grow"><strong>Employé commercial</strong> · ALDI</div>
+          <span class="date">2023 – 2024</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COMPÉTENCES ===== -->
+    <section id="competences">
+      <h2>Compétences</h2>
+      <div class="skills">
+        <div class="skill">
+          <h3><i class="fa-solid fa-code"></i>Programmation</h3>
+          <div class="tags">
+            <span class="tag">Python (Pandas, NumPy, scikit-learn, Seaborn)</span>
+            <span class="tag">R (Tidyverse, vars, Shiny)</span>
+            <span class="tag">SAS</span><span class="tag">SQL</span><span class="tag">VBA</span>
+          </div>
+        </div>
+        <div class="skill">
+          <h3><i class="fa-solid fa-scale-balanced"></i>Modélisation financière &amp; ALM</h3>
+          <div class="tags">
+            <span class="tag">Modèles VAR</span><span class="tag">ARIMA</span><span class="tag">Séries temporelles</span>
+            <span class="tag">Analyse des flux et des expositions</span><span class="tag">Sensibilité aux chocs de taux</span>
+          </div>
+        </div>
+        <div class="skill">
+          <h3><i class="fa-solid fa-brain"></i>Data science &amp; économétrie</h3>
+          <div class="tags">
+            <span class="tag">Régression logistique</span><span class="tag">Random Forest</span><span class="tag">XGBoost</span>
+            <span class="tag">Données déséquilibrées</span><span class="tag">Validation croisée</span><span class="tag">MCO / Newey-West</span>
+          </div>
+        </div>
+        <div class="skill">
+          <h3><i class="fa-solid fa-chart-line"></i>Finance quantitative</h3>
+          <div class="tags">
+            <span class="tag">Indicateurs techniques (RSI, moyennes mobiles)</span><span class="tag">Backtesting</span>
+            <span class="tag">Analyse rendement / risque</span><span class="tag">Optimisation de portefeuille</span>
+          </div>
+        </div>
+        <div class="skill">
+          <h3><i class="fa-solid fa-toolbox"></i>Outils</h3>
+          <div class="tags">
+            <span class="tag">Dataiku</span><span class="tag">Power BI (Power Query, DAX)</span><span class="tag">Excel avancé</span>
+            <span class="tag">Git</span><span class="tag">LaTeX</span>
+          </div>
+        </div>
+        <div class="skill">
+          <h3><i class="fa-solid fa-language"></i>Langues</h3>
+          <div class="tags">
+            <span class="tag">Français – natif</span><span class="tag">Arabe – natif</span>
+            <span class="tag">Anglais – B2 (TOEIC 890)</span><span class="tag">Espagnol – B2</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJETS ===== -->
+    <!-- Le site résume l'ensemble des compétences : tous les projets restent ici.
+         La sélection selon l'offre se fait sur le CV. Le GitHub reste la base complète (code, PDF). -->
+    <section id="projets">
+      <h2>Projets</h2>
+      <div class="projects">
+        <article class="project">
+          <span class="meta">Mémoire M1 · R · Économétrie</span>
+          <h3>Chocs pétroliers et risque souverain au Nigeria</h3>
+          <p>60 trimestres (2010-2024), modèle VAR, fonctions de réponse impulsionnelle et décomposition de la variance.
+            <span class="result">L’effet du pétrole sur le spread passe par le canal budgétaire.</span></p>
+          <a class="more" href="https://github.com/Y235TCD/Portfolio/blob/main/Memoire.pdf" target="_blank" rel="noopener noreferrer">Lire le mémoire →</a>
+        </article>
+        <article class="project">
+          <span class="meta">Machine learning · Python</span>
+          <h3>Détection de fraude bancaire</h3>
+          <p>284 807 transactions, 0,17 % de fraudes. SMOTE dans la validation croisée, seuil optimisé.
+            <span class="result">PR-AUC de 0,81 avec XGBoost.</span></p>
+          <a class="more" href="https://github.com/Y235TCD/Portfolio/blob/main/Projet%20kaggle%202.ipynb" target="_blank" rel="noopener noreferrer">Voir le notebook →</a>
+        </article>
+        <article class="project">
+          <span class="meta">Finance quantitative · Excel</span>
+          <h3>Backtesting de stratégies sur Capgemini</h3>
+          <p>Filtres, moyennes mobiles et RSI comparés sur 1 286 jours.
+            <span class="result">RSI : +1 218 € contre +64 € pour les moyennes mobiles.</span></p>
+          <a class="more" href="https://github.com/Y235TCD/Portfolio#-backtesting-capgemini" target="_blank" rel="noopener noreferrer">Voir le projet →</a>
+        </article>
+        <article class="project">
+          <span class="meta">Finance quantitative · R</span>
+          <h3>Rendements boursiers multi-actifs</h3>
+          <p>S&amp;P 500, CAC 40, Orange et Danone sur 5 ans : volatilité, skewness, ratio de Sharpe et optimisation de portefeuille.</p>
+          <a class="more" href="https://github.com/Y235TCD/Portfolio/blob/main/Finance.R" target="_blank" rel="noopener noreferrer">Voir le script →</a>
+        </article>
+        <article class="project">
+          <span class="meta">BI · Power BI</span>
+          <h3>Dashboard de suivi des ventes</h3>
+          <p>Schéma en étoile sous Power Query et 8 mesures DAX.
+            <span class="result">2,40 M€ de CA, 24,6 % de commandes annulées.</span></p>
+          <a class="more" href="https://github.com/Y235TCD/Portfolio#-dashboard-ventes-power-bi" target="_blank" rel="noopener noreferrer">Voir le projet →</a>
+        </article>
+        <article class="project">
+          <span class="meta">Dataviz · R Shiny</span>
+          <h3>Accès aux centres de santé en Nouvelle-Aquitaine</h3>
+          <p>Tableau de bord interactif croisant logements sociaux et centres de santé : distance au plus proche, carte Leaflet, filtres.</p>
+          <a class="more" href="https://github.com/Y235TCD/Portfolio/blob/main/Dashboard%20centres%20de%20sante.Rmd" target="_blank" rel="noopener noreferrer">Voir le code →</a>
+        </article>
+      </div>
+      <p class="center"><a class="btn btn-outline" href="https://github.com/Y235TCD" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i>Tout voir sur GitHub</a></p>
+    </section>
+
+    <!-- ===== CERTIFICATIONS ===== -->
+    <section id="certifications">
+      <h2>Certifications</h2>
+      <!-- Les certifications sont dans le tableau CERTIFICATIONS en bas de la page (script) : ajouter une ligne pour en ajouter une. -->
+      <ul class="cert-list" id="certs-liste"></ul>
+    </section>
+
+    <!-- ===== FORMATION ===== -->
+    <section id="formation" class="edu">
+      <h2>Formation</h2>
+
+      <div class="row">
+        <div class="logo" data-initials="UPEC"><img src="logos/upec.png" data-web="https://www.google.com/s2/favicons?domain=u-pec.fr&sz=128" alt="Logo UPEC"></div>
+        <div class="grow">
+          <h3>Master 2 MASERATI – Data Science <span class="tag">Alternance</span></h3>
+          <div class="school">Université Paris-Est Créteil (UPEC)</div>
+          <div class="keys-title">Cours principaux</div>
+          <ul class="keys"><li>Machine &amp; Deep learning</li><li>Scoring</li><li>Data mining</li><li>Text mining</li><li>Technologies Big Data</li><li>SAS pour le Big Data</li><li>Marchés financiers et risques</li><li>Data visualisation</li><li>Bases de données (MySQL)</li><li>Web scraping</li><li>Python, R et SAS avancés</li></ul>
+        </div>
+        <span class="date">2026 – 2027</span>
+      </div>
+
+      <div class="row">
+        <div class="logo" data-initials="UPEC"><img src="logos/upec.png" data-web="https://www.google.com/s2/favicons?domain=u-pec.fr&sz=128" alt="Logo UPEC"></div>
+        <div class="grow">
+          <h3>Master 1 Économie appliquée – parcours MASERATI</h3>
+          <div class="school">Université Paris-Est Créteil (UPEC)</div>
+          <div class="keys-title">Cours principaux</div>
+          <ul class="keys"><li>Économétrie avancée (Économétrie 2 et 3)</li><li>Séries temporelles</li><li>Analyse de données</li><li>Méthodes de prévision de l’entreprise</li><li>Finance d’entreprise</li><li>Économie de l’incertitude</li><li>Économie industrielle</li><li>Logiciels SAS, R et Python</li></ul>
+        </div>
+        <span class="date">2025 – 2026</span>
+      </div>
+
+      <div class="row">
+        <div class="logo" data-initials="OSE"><img src="logos/orleans.png" data-web="https://www.google.com/s2/favicons?domain=univ-orleans.fr&sz=128" alt="Logo Université d’Orléans"></div>
+        <div class="grow">
+          <h3>Licence 3 Économie-Gestion – parcours Finance</h3>
+          <div class="school">Université d’Orléans – Orléans School of Economics</div>
+          <div class="keys-title">Cours principaux</div>
+          <ul class="keys"><li>Finance de marché</li><li>Marchés financiers</li><li>Mathématiques financières</li><li>Introduction à la théorie financière</li><li>Finance appliquée</li><li>Gestion financière internationale</li><li>Diagnostic financier et évaluation des entreprises</li><li>Économétrie</li><li>Statistiques appliquées à l’économie</li></ul>
+        </div>
+        <span class="date">2024 – 2025</span>
+      </div>
+
+      <div class="row">
+        <div class="logo" data-initials="TSE"><img src="logos/tse.png" data-web="https://www.google.com/s2/favicons?domain=tse-fr.eu&sz=128" alt="Logo Toulouse School of Economics"></div>
+        <div class="grow">
+          <h3>Licence 3 Économie</h3>
+          <div class="school">Toulouse School of Economics (TSE)</div>
+          <div class="keys-title">Cours principaux</div>
+          <ul class="keys"><li>Microéconomie</li><li>Macroéconomie</li><li>Introductory Econometrics</li><li>Probabilités et statistique</li><li>Mathématiques</li><li>Optimisation</li><li>Économie industrielle</li></ul>
+        </div>
+        <span class="date">2023 – 2024</span>
+      </div>
+
+      <div class="row">
+        <div class="logo" data-initials="CPGE"><img src="logos/lycee.png" alt="Logo Lycée Dumont d’Urville"></div>
+        <div class="grow">
+          <h3>CPGE ECG – Mathématiques appliquées</h3>
+          <div class="school">Lycée Dumont d’Urville, Toulon</div>
+          <div class="keys-title">Cours principaux</div>
+          <ul class="keys"><li>Mathématiques appliquées (algèbre, analyse, probabilités)</li><li>Informatique (Python)</li><li>Économie, sociologie et histoire du monde contemporain</li><li>Culture générale</li><li>Langues vivantes</li></ul>
+        </div>
+        <span class="date">2021 – 2023</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer>
+    <div class="wrap">
+      <div class="contacts">
+        <a href="mailto:youssoufsalehhaliki@gmail.com"><i class="fa-solid fa-envelope"></i>youssoufsalehhaliki@gmail.com</a>
+        <a href="https://www.linkedin.com/in/youssouf-saleh-ben-haliki-a02564257" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i>LinkedIn</a>
+        <a href="https://github.com/Y235TCD" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i>GitHub</a>
+      </div>
+      © 2026 Youssouf Saleh Ben Haliki
+    </div>
+  </footer>
+
+  <script>
+    /* ===== CERTIFICATIONS : la seule liste à modifier ===== */
+    var CERTIFICATIONS = [
+      { nom: "Dataiku Core Designer",     organisme: "Dataiku Academy", logo: "dataiku", web: "dataiku.com", badge: "Certifié" },
+      { nom: "Dataiku Advanced Designer", organisme: "Dataiku Academy", logo: "dataiku", web: "dataiku.com", badge: "Certifié" },
+      { nom: "Dataiku ML Practitioner",   organisme: "Dataiku Academy", logo: "dataiku", web: "dataiku.com", badge: "Certifié" },
+      { nom: "TOEIC Listening & Reading", organisme: "ETS · 890 / 990", logo: "toeic", badge: "Niveau B2" }
+      /* Exemple pour en ajouter une (logo = nom du fichier dans logos/, ou icone = icône Font Awesome) :
+      ,{ nom: "Nom de la certification", organisme: "Organisme", logo: "fichier-dans-logos", web: "site.com", badge: "Certifié", lien: "https://..." } */
+    ];
+
+    function logoHtml(c) {
+      if (c.icone) { return '<div class="logo icon"><i class="' + c.icone + '"></i></div>'; }
+      return '<div class="logo" data-initials="' + c.organisme.slice(0, 3).toUpperCase() + '">' +
+             '<img src="logos/' + c.logo + '.png" data-web="https://www.google.com/s2/favicons?domain=' + c.web + '&sz=128" alt="Logo ' + c.organisme + '"></div>';
+    }
+    function titre(c) {
+      return c.lien ? '<a href="' + c.lien + '" target="_blank" rel="noopener noreferrer">' + c.nom + '</a>' : c.nom;
+    }
+    document.getElementById('certs-liste').innerHTML = CERTIFICATIONS.map(function (c) {
+      return '<li>' + logoHtml(c) + '<div class="grow"><strong>' + titre(c) + '</strong> <span class="by">· ' + c.organisme + '</span></div><span class="badge">' + c.badge + '</span></li>';
+    }).join('');
+
+    /* ===== LOGOS : fichier du dossier logos/ -> logo du site web -> initiales ===== */
+    document.querySelectorAll('.logo').forEach(function (box) {
+      var img = box.querySelector('img');
+      var initiales = function () { box.textContent = box.dataset.initials || ''; };
+      if (!img) { if (!box.classList.contains('icon')) initiales(); return; }
+      var essai = function () {
+        if (img.dataset.web && img.src !== img.dataset.web) { img.src = img.dataset.web; }
+        else { initiales(); }
+      };
+      var verif = function () { if (img.naturalWidth <= 16) essai(); };
+      img.addEventListener('error', essai);
+      img.addEventListener('load', verif);
+      if (img.complete) { img.naturalWidth === 0 ? essai() : verif(); }
+    });
+  </script>
+</body>
+</html>
