@@ -155,6 +155,8 @@
     .project p { font-size: 14.5px; color: var(--muted); margin-top: 8px; flex: 1; }
     .project .result { color: var(--text); font-weight: 500; }
     .project a.more { margin-top: 12px; font-size: 14px; font-weight: 600; }
+    .project.featured { grid-column: 1 / -1; border-color: var(--blue); }
+    .project .links { display: flex; gap: 22px; flex-wrap: wrap; }
     .center { text-align: center; margin-top: 20px; }
 
     /* Certifications */
@@ -252,6 +254,16 @@
     <section id="projets">
       <h2>Projets</h2>
       <div class="projects">
+        <article class="project featured">
+          <span class="meta">Risque de crédit · Python · IFRS 9</span>
+          <h3>Remboursement anticipé et pertes attendues IFRS 9</h3>
+          <p>805 591 crédits immobiliers Freddie Mac (2010-2026). Remboursement anticipé et défaut modélisés en risques concurrents (logits en temps discret), validation hors période, trois scénarios macroéconomiques tirés d’un BVAR, moteur ECL IFRS 9 avec staging et chocs de taux de ±200 pb.
+            <span class="result">Le remboursement anticipé réduit l’ECL à vie de 56 % ; un taux de remboursement constant la surestime de 20 %.</span></p>
+          <div class="links">
+            <a class="more" href="https://github.com/Y235TCD/Portfolio/blob/main/remboursement-anticipe-ifrs9/docs/remboursement-anticipe-ecl-ifrs9.pdf" target="_blank" rel="noopener noreferrer">Lire le rapport (28 p.) →</a>
+            <a class="more" href="https://github.com/Y235TCD/Portfolio/tree/main/remboursement-anticipe-ifrs9" target="_blank" rel="noopener noreferrer">Voir le code →</a>
+          </div>
+        </article>
         <article class="project">
           <span class="meta">Mémoire M1 · R · Économétrie</span>
           <h3>Chocs pétroliers et risque souverain au Nigeria</h3>
@@ -359,6 +371,7 @@
           <div class="tags">
             <span class="tag">Modèles VAR</span><span class="tag">ARIMA</span><span class="tag">Séries temporelles</span>
             <span class="tag">Analyse des flux et des expositions</span><span class="tag">Sensibilité aux chocs de taux</span>
+            <span class="tag">IFRS 9 / ECL</span><span class="tag">Remboursement anticipé</span>
           </div>
         </div>
         <div class="skill">
