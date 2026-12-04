@@ -6,6 +6,23 @@
   <title>Youssouf Saleh Ben Haliki | Data Science · Pilotage ALM</title>
   <meta name="description" content="Youssouf Saleh Ben Haliki – étudiant en Master 2 MASERATI Data Science (UPEC), alternant chargé de pilotage financier ALM au Groupe AFD. Python, R, SAS, SQL, économétrie, séries temporelles, machine learning.">
 
+  <!-- Icône de l'onglet -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <!-- Aperçu du lien (LinkedIn, WhatsApp, SMS, mail) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://y235tcd.github.io/">
+  <meta property="og:title" content="Youssouf Saleh Ben Haliki · Data Science et pilotage ALM">
+  <meta property="og:description" content="Étudiant en Master 2 Data Science (UPEC), alternant chargé de pilotage financier ALM au Groupe AFD. Projets en risque de crédit, économétrie, machine learning et dataviz.">
+  <meta property="og:image" content="https://y235tcd.github.io/images/apercu.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Youssouf Saleh Ben Haliki, étudiant en Data Science et alternant en pilotage financier ALM">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -197,6 +214,11 @@
     .cert-list .logo { width: 46px; height: 46px; flex-basis: 46px; }
     .cert-list .logo img { width: 40px; height: 40px; }
 
+    header { position: relative; overflow: hidden; }
+    header .wrap { position: relative; z-index: 1; }
+    .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .hero-bg-mobile { display: none; position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 110px; pointer-events: none; }
+    @media (max-width: 760px) { .hero-bg-large { display: none; } .hero-bg-mobile { display: block; } header#top { padding-bottom: 125px; } }
     /* Formation */
     .edu .row { align-items: flex-start; padding: 14px 4px; }
     .edu h3 { font-size: 15.5px; }
@@ -243,6 +265,23 @@
 
   <!-- ===== EN-TÊTE ===== -->
   <header id="top">
+    <!-- Fond : taux immobilier américain à 30 ans, 2010-2026 (série PMMS du projet IFRS 9) ; version mobile lissée par trimestre -->
+    <svg class="hero-bg hero-bg-large" viewBox="0 0 1440 430" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="airelarge" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1d6fa5" stop-opacity="0.10"/><stop offset="1" stop-color="#1d6fa5" stop-opacity="0"/></linearGradient>
+    <linearGradient id="fondularge" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="0.3" stop-color="#fff" stop-opacity="0.6"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.35"/><stop offset="0.7" stop-color="#fff" stop-opacity="0.6"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <mask id="masquelarge"><rect width="100%" height="100%" fill="url(#fondularge)"/></mask>
+  </defs>
+  <g mask="url(#masquelarge)">
+    <path d="M0.0,321.0 L7.1,322.7 L14.3,323.6 L21.4,318.3 L28.5,326.9 L35.6,333.0 L42.8,340.1 L49.9,345.7 L57.0,349.1 L64.2,354.0 L71.3,350.9 L78.4,334.0 L85.5,332.3 L92.7,324.2 L99.8,329.0 L106.9,328.8 L114.1,337.1 L121.2,342.3 L128.3,340.9 L135.4,352.2 L142.6,358.9 L149.7,360.5 L156.8,363.5 L164.0,364.9 L171.1,366.7 L178.2,367.7 L185.3,365.1 L192.5,366.9 L199.6,371.5 L206.7,376.5 L213.9,381.6 L221.0,379.5 L228.1,383.8 L235.2,388.5 L242.4,389.7 L249.5,390.0 L256.6,387.2 L263.8,382.4 L270.9,381.0 L278.0,385.9 L285.1,382.2 L292.3,360.4 L299.4,348.1 L306.5,344.5 L313.7,343.2 L320.8,355.4 L327.9,352.8 L335.0,344.5 L342.2,345.5 L349.3,350.8 L356.4,349.2 L363.6,349.4 L370.7,355.4 L377.8,356.6 L385.0,357.9 L392.1,358.5 L399.2,356.6 L406.3,361.7 L413.5,363.3 L420.6,368.8 L427.7,376.7 L434.9,375.1 L442.0,372.6 L449.1,376.6 L456.2,369.8 L463.4,363.9 L470.5,361.3 L477.6,367.1 L484.8,367.7 L491.9,371.6 L499.0,365.6 L506.1,364.7 L513.3,368.4 L520.4,377.1 L527.5,375.7 L534.7,379.4 L541.8,379.6 L548.9,380.9 L556.0,386.1 L563.2,386.4 L570.3,385.3 L577.4,384.9 L584.6,372.6 L591.7,355.1 L598.8,357.1 L605.9,356.4 L613.1,355.2 L620.2,361.4 L627.3,362.8 L634.5,367.1 L641.6,364.5 L648.7,368.1 L655.8,371.2 L663.0,367.5 L670.1,366.4 L677.2,365.3 L684.4,361.9 L691.5,349.7 L698.6,345.0 L705.7,344.1 L712.9,339.2 L720.0,339.9 L727.1,341.6 L734.3,340.7 L741.4,337.5 L748.5,329.2 L755.6,327.8 L762.8,337.1 L769.9,344.2 L777.0,348.1 L784.2,352.4 L791.3,357.4 L798.4,360.3 L805.5,371.3 L812.7,372.8 L819.8,378.9 L826.9,379.4 L834.1,376.0 L841.2,375.7 L848.3,374.7 L855.4,378.6 L862.6,385.1 L869.7,385.7 L876.8,391.6 L884.0,394.6 L891.1,397.5 L898.2,403.5 L905.3,406.8 L912.5,408.7 L919.6,411.0 L926.7,413.8 L933.9,417.1 L941.0,415.0 L948.1,411.9 L955.2,400.8 L962.4,401.7 L969.5,405.7 L976.6,405.2 L983.8,409.6 L990.9,410.6 L998.0,408.3 L1005.1,401.4 L1012.3,401.4 L1019.4,400.1 L1026.5,385.9 L1033.7,372.9 L1040.8,356.2 L1047.9,323.0 L1055.0,312.9 L1062.2,300.9 L1069.3,305.4 L1076.4,313.2 L1083.6,276.7 L1090.7,244.5 L1097.8,248.4 L1105.0,266.4 L1112.1,270.2 L1119.2,270.8 L1126.3,259.1 L1133.5,267.3 L1140.6,263.9 L1147.7,252.1 L1154.9,246.9 L1162.0,237.4 L1169.1,232.2 L1176.2,215.0 L1183.4,222.3 L1190.5,248.0 L1197.6,255.0 L1204.8,249.6 L1211.9,247.8 L1219.0,240.7 L1226.1,237.9 L1233.3,243.8 L1240.4,246.6 L1247.5,260.9 L1254.7,274.0 L1261.8,263.8 L1268.9,248.4 L1276.0,252.1 L1283.2,242.1 L1290.3,246.8 L1297.4,254.7 L1304.6,251.6 L1311.7,247.9 L1318.8,247.9 L1325.9,251.8 L1333.1,257.3 L1340.2,266.9 L1347.3,270.9 L1354.5,271.6 L1361.6,273.6 L1368.7,277.1 L1375.8,279.4 L1383.0,274.1 L1390.1,267.7 L1397.2,263.2 L1404.4,261.3 L1411.5,259.1 L1418.6,254.0 L1425.7,246.0 L1432.9,227.0 L1440.0,234.4 L1440,430 L0,430 Z" fill="url(#airelarge)"/>
+    <path d="M0.0,321.0 L7.1,322.7 L14.3,323.6 L21.4,318.3 L28.5,326.9 L35.6,333.0 L42.8,340.1 L49.9,345.7 L57.0,349.1 L64.2,354.0 L71.3,350.9 L78.4,334.0 L85.5,332.3 L92.7,324.2 L99.8,329.0 L106.9,328.8 L114.1,337.1 L121.2,342.3 L128.3,340.9 L135.4,352.2 L142.6,358.9 L149.7,360.5 L156.8,363.5 L164.0,364.9 L171.1,366.7 L178.2,367.7 L185.3,365.1 L192.5,366.9 L199.6,371.5 L206.7,376.5 L213.9,381.6 L221.0,379.5 L228.1,383.8 L235.2,388.5 L242.4,389.7 L249.5,390.0 L256.6,387.2 L263.8,382.4 L270.9,381.0 L278.0,385.9 L285.1,382.2 L292.3,360.4 L299.4,348.1 L306.5,344.5 L313.7,343.2 L320.8,355.4 L327.9,352.8 L335.0,344.5 L342.2,345.5 L349.3,350.8 L356.4,349.2 L363.6,349.4 L370.7,355.4 L377.8,356.6 L385.0,357.9 L392.1,358.5 L399.2,356.6 L406.3,361.7 L413.5,363.3 L420.6,368.8 L427.7,376.7 L434.9,375.1 L442.0,372.6 L449.1,376.6 L456.2,369.8 L463.4,363.9 L470.5,361.3 L477.6,367.1 L484.8,367.7 L491.9,371.6 L499.0,365.6 L506.1,364.7 L513.3,368.4 L520.4,377.1 L527.5,375.7 L534.7,379.4 L541.8,379.6 L548.9,380.9 L556.0,386.1 L563.2,386.4 L570.3,385.3 L577.4,384.9 L584.6,372.6 L591.7,355.1 L598.8,357.1 L605.9,356.4 L613.1,355.2 L620.2,361.4 L627.3,362.8 L634.5,367.1 L641.6,364.5 L648.7,368.1 L655.8,371.2 L663.0,367.5 L670.1,366.4 L677.2,365.3 L684.4,361.9 L691.5,349.7 L698.6,345.0 L705.7,344.1 L712.9,339.2 L720.0,339.9 L727.1,341.6 L734.3,340.7 L741.4,337.5 L748.5,329.2 L755.6,327.8 L762.8,337.1 L769.9,344.2 L777.0,348.1 L784.2,352.4 L791.3,357.4 L798.4,360.3 L805.5,371.3 L812.7,372.8 L819.8,378.9 L826.9,379.4 L834.1,376.0 L841.2,375.7 L848.3,374.7 L855.4,378.6 L862.6,385.1 L869.7,385.7 L876.8,391.6 L884.0,394.6 L891.1,397.5 L898.2,403.5 L905.3,406.8 L912.5,408.7 L919.6,411.0 L926.7,413.8 L933.9,417.1 L941.0,415.0 L948.1,411.9 L955.2,400.8 L962.4,401.7 L969.5,405.7 L976.6,405.2 L983.8,409.6 L990.9,410.6 L998.0,408.3 L1005.1,401.4 L1012.3,401.4 L1019.4,400.1 L1026.5,385.9 L1033.7,372.9 L1040.8,356.2 L1047.9,323.0 L1055.0,312.9 L1062.2,300.9 L1069.3,305.4 L1076.4,313.2 L1083.6,276.7 L1090.7,244.5 L1097.8,248.4 L1105.0,266.4 L1112.1,270.2 L1119.2,270.8 L1126.3,259.1 L1133.5,267.3 L1140.6,263.9 L1147.7,252.1 L1154.9,246.9 L1162.0,237.4 L1169.1,232.2 L1176.2,215.0 L1183.4,222.3 L1190.5,248.0 L1197.6,255.0 L1204.8,249.6 L1211.9,247.8 L1219.0,240.7 L1226.1,237.9 L1233.3,243.8 L1240.4,246.6 L1247.5,260.9 L1254.7,274.0 L1261.8,263.8 L1268.9,248.4 L1276.0,252.1 L1283.2,242.1 L1290.3,246.8 L1297.4,254.7 L1304.6,251.6 L1311.7,247.9 L1318.8,247.9 L1325.9,251.8 L1333.1,257.3 L1340.2,266.9 L1347.3,270.9 L1354.5,271.6 L1361.6,273.6 L1368.7,277.1 L1375.8,279.4 L1383.0,274.1 L1390.1,267.7 L1397.2,263.2 L1404.4,261.3 L1411.5,259.1 L1418.6,254.0 L1425.7,246.0 L1432.9,227.0 L1440.0,234.4" fill="none" stroke="#1d6fa5" stroke-opacity="0.35" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+  </g>
+</svg>
+    <svg class="hero-bg-mobile" viewBox="0 0 390 110" preserveAspectRatio="none" aria-hidden="true">
+  <defs><linearGradient id="airemobile" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1d6fa5" stop-opacity="0.12"/><stop offset="1" stop-color="#1d6fa5" stop-opacity="0"/></linearGradient></defs>
+  <path d="M0.0,61.2 L5.8,62.6 L11.6,71.8 L17.5,72.0 L23.3,64.1 L29.1,67.9 L34.9,74.8 L40.7,80.5 L46.6,82.0 L52.4,84.5 L58.2,89.1 L64.0,92.9 L69.9,90.2 L75.7,86.8 L81.5,72.0 L87.3,74.8 L93.1,73.4 L99.0,76.1 L104.8,77.9 L110.6,81.2 L116.4,86.0 L122.2,84.0 L128.1,81.4 L133.9,82.5 L139.7,85.6 L145.5,88.5 L151.3,91.2 L157.2,83.5 L163.0,77.1 L168.8,80.9 L174.6,82.7 L180.4,82.0 L186.3,75.0 L192.1,69.9 L197.9,69.5 L203.7,65.3 L209.6,73.3 L215.4,80.3 L221.2,87.1 L227.0,86.3 L232.8,89.8 L238.7,95.2 L244.5,100.8 L250.3,104.5 L256.1,102.3 L261.9,99.8 L267.8,102.3 L273.6,98.3 L279.4,83.9 L285.2,56.0 L291.0,49.1 L296.9,28.9 L302.7,34.5 L308.5,31.9 L314.3,21.6 L320.1,16.5 L326.0,27.3 L331.8,22.5 L337.6,31.9 L343.4,29.5 L349.3,25.7 L355.1,26.5 L360.9,30.8 L366.7,37.4 L372.5,39.6 L378.4,33.7 L384.2,28.6 L390.0,17.0 L390,110 L0,110 Z" fill="url(#airemobile)"/>
+  <path d="M0.0,61.2 L5.8,62.6 L11.6,71.8 L17.5,72.0 L23.3,64.1 L29.1,67.9 L34.9,74.8 L40.7,80.5 L46.6,82.0 L52.4,84.5 L58.2,89.1 L64.0,92.9 L69.9,90.2 L75.7,86.8 L81.5,72.0 L87.3,74.8 L93.1,73.4 L99.0,76.1 L104.8,77.9 L110.6,81.2 L116.4,86.0 L122.2,84.0 L128.1,81.4 L133.9,82.5 L139.7,85.6 L145.5,88.5 L151.3,91.2 L157.2,83.5 L163.0,77.1 L168.8,80.9 L174.6,82.7 L180.4,82.0 L186.3,75.0 L192.1,69.9 L197.9,69.5 L203.7,65.3 L209.6,73.3 L215.4,80.3 L221.2,87.1 L227.0,86.3 L232.8,89.8 L238.7,95.2 L244.5,100.8 L250.3,104.5 L256.1,102.3 L261.9,99.8 L267.8,102.3 L273.6,98.3 L279.4,83.9 L285.2,56.0 L291.0,49.1 L296.9,28.9 L302.7,34.5 L308.5,31.9 L314.3,21.6 L320.1,16.5 L326.0,27.3 L331.8,22.5 L337.6,31.9 L343.4,29.5 L349.3,25.7 L355.1,26.5 L360.9,30.8 L366.7,37.4 L372.5,39.6 L378.4,33.7 L384.2,28.6 L390.0,17.0" fill="none" stroke="#1d6fa5" stroke-opacity="0.35" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+</svg>
     <div class="wrap">
       <h1>Youssouf Saleh Ben Haliki</h1>
       <p class="role">Étudiant en Data Science · Alternant chargé de pilotage financier ALM – Groupe AFD</p>
