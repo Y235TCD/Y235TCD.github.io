@@ -157,6 +157,24 @@
     .project a.more { margin-top: 12px; font-size: 14px; font-weight: 600; }
     .project.featured { grid-column: 1 / -1; border-color: var(--blue); }
     .project .links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .thumb {
+      display: block; width: calc(100% + 36px); margin: -18px -18px 14px; height: 190px; padding: 10px;
+      background: var(--white); border: 0; border-bottom: 1px solid var(--sky-2);
+      border-radius: var(--radius) var(--radius) 0 0; cursor: zoom-in; position: relative;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .thumb::after {
+      content: "Agrandir"; position: absolute; right: 10px; bottom: 10px; font-size: 12px; font-weight: 600;
+      color: var(--white); background: rgba(19,75,112,.85); padding: 3px 9px; border-radius: 999px; opacity: 0; transition: opacity .15s;
+    }
+    .thumb:hover::after, .thumb:focus-visible::after { opacity: 1; }
+    .featured .thumb { height: 260px; }
+    .badge-live { display: inline-block; margin-left: 8px; font-size: 11px; font-weight: 600; color: var(--white); background: var(--blue); border-radius: 999px; padding: 1px 8px; vertical-align: 1px; }
+    /* Agrandissement d'image */
+    .lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(15,30,45,.82); display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 100%; background: var(--white); border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+    .lightbox .close { position: absolute; top: 14px; right: 20px; color: var(--white); font-size: 30px; line-height: 1; background: none; border: 0; cursor: pointer; }
     .center { text-align: center; margin-top: 20px; }
 
     /* Certifications */
@@ -255,6 +273,7 @@
       <h2>Projets</h2>
       <div class="projects">
         <article class="project featured">
+          <button class="thumb" type="button" data-full="images/ifrs9.jpg" aria-label="Agrandir : Pont de l’ECL à vie sans remboursement anticipé à l’ECL retenue, et ECL par scénario IFRS 9"><img src="images/ifrs9.jpg" alt="Pont de l’ECL à vie sans remboursement anticipé à l’ECL retenue, et ECL par scénario IFRS 9" loading="lazy"></button>
           <span class="meta">Risque de crédit · Python · IFRS 9</span>
           <h3>Remboursement anticipé et pertes attendues IFRS 9</h3>
           <p>805 591 crédits immobiliers Freddie Mac (2010-2026). Remboursement anticipé et défaut modélisés en risques concurrents (logits en temps discret), validation hors période, trois scénarios macroéconomiques tirés d’un BVAR, moteur ECL IFRS 9 avec staging et chocs de taux de ±200 pb.
@@ -265,6 +284,7 @@
           </div>
         </article>
         <article class="project">
+          <button class="thumb" type="button" data-full="images/memoire.jpg" aria-label="Agrandir : Réponse du spread souverain à un choc sur le ratio dette/PIB (VAR, IC bootstrap à 90 %)"><img src="images/memoire.jpg" alt="Réponse du spread souverain à un choc sur le ratio dette/PIB (VAR, IC bootstrap à 90 %)" loading="lazy"></button>
           <span class="meta">Mémoire M1 · R · Économétrie</span>
           <h3>Chocs pétroliers et risque souverain au Nigeria</h3>
           <p>60 trimestres (2010-2024), modèle VAR, fonctions de réponse impulsionnelle et décomposition de la variance.
@@ -272,6 +292,7 @@
           <a class="more" href="https://github.com/Y235TCD/Portfolio/blob/main/Memoire.pdf" target="_blank" rel="noopener noreferrer">Lire le mémoire →</a>
         </article>
         <article class="project">
+          <button class="thumb" type="button" data-full="images/fraude.jpg" aria-label="Agrandir : PR-AUC sur l’échantillon test : régression logistique, Random Forest, XGBoost"><img src="images/fraude.jpg" alt="PR-AUC sur l’échantillon test : régression logistique, Random Forest, XGBoost" loading="lazy"></button>
           <span class="meta">Machine learning · Python</span>
           <h3>Détection de fraude bancaire</h3>
           <p>284 807 transactions, 0,17 % de fraudes. SMOTE dans la validation croisée, seuil optimisé.
@@ -299,10 +320,10 @@
           <a class="more" href="https://github.com/Y235TCD/Portfolio#-dashboard-ventes-power-bi" target="_blank" rel="noopener noreferrer">Voir le projet →</a>
         </article>
         <article class="project">
-          <span class="meta">Dataviz · R Shiny</span>
-          <h3>Accès aux centres de santé en Nouvelle-Aquitaine</h3>
-          <p>Tableau de bord interactif croisant logements sociaux et centres de santé : distance au plus proche, carte Leaflet, filtres.</p>
-          <a class="more" href="https://github.com/Y235TCD/Portfolio/blob/main/Dashboard%20centres%20de%20sante.Rmd" target="_blank" rel="noopener noreferrer">Voir le code →</a>
+          <span class="meta">Dataviz · R Shiny <span class="badge-live">Interactif</span></span>
+          <h3>Accès aux centres de santé en Centre-Val de Loire</h3>
+          <p>Tableau de bord croisant logements sociaux (RPLS 2025) et centres de santé (BPE 2025) : distance au centre le plus proche, carte Leaflet, filtres par département, type et année de construction.</p>
+          <a class="more" href="https://github.com/Y235TCD/Portfolio/tree/main/dashboard-centres-sante-cvl" target="_blank" rel="noopener noreferrer">Voir le code →</a>
         </article>
       </div>
       <p class="center"><a class="btn btn-outline" href="https://github.com/Y235TCD" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i>Tout voir sur GitHub</a></p>
@@ -474,6 +495,12 @@
 
   </main>
 
+  <!-- Agrandissement des images de projets -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image agrandie">
+    <button class="close" type="button" aria-label="Fermer">&times;</button>
+    <img alt="">
+  </div>
+
   <!-- ===== PIED DE PAGE ===== -->
   <footer>
     <div class="wrap">
@@ -487,6 +514,19 @@
   </footer>
 
   <script>
+    /* ===== AGRANDISSEMENT DES IMAGES ===== */
+    (function () {
+      var box = document.getElementById('lightbox'), big = box.querySelector('img');
+      document.querySelectorAll('.thumb').forEach(function (t) {
+        t.addEventListener('click', function () {
+          big.src = t.dataset.full; big.alt = t.querySelector('img').alt; box.classList.add('open');
+        });
+      });
+      var fermer = function () { box.classList.remove('open'); big.src = ''; };
+      box.addEventListener('click', fermer);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermer(); });
+    })();
+
     /* ===== CERTIFICATIONS : la seule liste à modifier ===== */
     var CERTIFICATIONS = [
       { nom: "Dataiku Core Designer",     organisme: "Dataiku Academy", logo: "dataiku", web: "dataiku.com", badge: "Certifié" },
