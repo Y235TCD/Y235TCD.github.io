@@ -55,6 +55,7 @@
     }
     header h1 { font-size: 40px; letter-spacing: .5px; color: var(--blue); font-weight: 700; }
     header .role { font-size: 18px; color: var(--text); margin-top: 6px; }
+    header .tagline { font-size: 15.5px; color: var(--muted); margin-top: 4px; }
     .contacts {
       display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px;
       margin-top: 18px; font-size: 15px; color: var(--muted);
@@ -211,10 +212,9 @@
     <div class="wrap">
       <a class="brand" href="#top">Y. Saleh Ben Haliki</a>
       <ul>
-        <li><a href="#profil">Profil</a></li>
+        <li><a href="#projets">Projets</a></li>
         <li><a href="#experience">Expérience</a></li>
         <li><a href="#competences">Compétences</a></li>
-        <li><a href="#projets">Projets</a></li>
         <li><a href="#certifications">Certifications</a></li>
         <li><a href="#formation">Formation</a></li>
       </ul>
@@ -226,6 +226,7 @@
     <div class="wrap">
       <h1>Youssouf Saleh Ben Haliki</h1>
       <p class="role">Étudiant en Data Science · Alternant chargé de pilotage financier ALM – Groupe AFD</p>
+      <p class="tagline">Je transforme des données en indicateurs et en modèles utiles à la décision.</p>
 
       <div class="contacts">
         <span><i class="fa-solid fa-location-dot"></i>Créteil (94), France</span>
@@ -245,18 +246,54 @@
 
   <main class="wrap">
 
-    <!-- ===== PROFIL ===== -->
-    <section id="profil">
-      <h2>Profil</h2>
-      <p class="lead">
-        Étudiant en <strong>Master 2 MASERATI Data Science</strong> à l’Université Paris-Est Créteil et alternant
-        <strong>chargé de pilotage financier ALM au Groupe AFD</strong>, je développe une double compétence en
-        modélisation quantitative et en analyse des risques financiers.
-      </p>
-      <p class="lead">
-        Économétrie, séries temporelles, machine learning et finance de marché : je transforme des données en
-        indicateurs et en modèles utiles à la décision, avec Python, R, SAS et SQL.
-      </p>
+    <!-- ===== PROJETS ===== -->
+    <!-- Le site résume l'ensemble des compétences : tous les projets restent ici.
+         La sélection selon l'offre se fait sur le CV. Le GitHub reste la base complète (code, PDF). -->
+    <section id="projets">
+      <h2>Projets</h2>
+      <div class="projects">
+        <article class="project">
+          <span class="meta">Mémoire M1 · R · Économétrie</span>
+          <h3>Chocs pétroliers et risque souverain au Nigeria</h3>
+          <p>60 trimestres (2010-2024), modèle VAR, fonctions de réponse impulsionnelle et décomposition de la variance.
+            <span class="result">L’effet du pétrole sur le spread passe par le canal budgétaire.</span></p>
+          <a class="more" href="https://github.com/Y235TCD/Portfolio/blob/main/Memoire.pdf" target="_blank" rel="noopener noreferrer">Lire le mémoire →</a>
+        </article>
+        <article class="project">
+          <span class="meta">Machine learning · Python</span>
+          <h3>Détection de fraude bancaire</h3>
+          <p>284 807 transactions, 0,17 % de fraudes. SMOTE dans la validation croisée, seuil optimisé.
+            <span class="result">PR-AUC de 0,81 avec XGBoost.</span></p>
+          <a class="more" href="https://github.com/Y235TCD/Portfolio/blob/main/Projet%20kaggle%202.ipynb" target="_blank" rel="noopener noreferrer">Voir le notebook →</a>
+        </article>
+        <article class="project">
+          <span class="meta">Finance quantitative · Excel</span>
+          <h3>Backtesting de stratégies sur Capgemini</h3>
+          <p>Filtres, moyennes mobiles et RSI comparés sur 1 286 jours.
+            <span class="result">RSI : +1 218 € contre +64 € pour les moyennes mobiles.</span></p>
+          <a class="more" href="https://github.com/Y235TCD/Portfolio#-backtesting-capgemini" target="_blank" rel="noopener noreferrer">Voir le projet →</a>
+        </article>
+        <article class="project">
+          <span class="meta">Finance quantitative · R</span>
+          <h3>Rendements boursiers multi-actifs</h3>
+          <p>S&amp;P 500, CAC 40, Orange et Danone sur 5 ans : volatilité, skewness, ratio de Sharpe et optimisation de portefeuille.</p>
+          <a class="more" href="https://github.com/Y235TCD/Portfolio/blob/main/Finance.R" target="_blank" rel="noopener noreferrer">Voir le script →</a>
+        </article>
+        <article class="project">
+          <span class="meta">BI · Power BI</span>
+          <h3>Dashboard de suivi des ventes</h3>
+          <p>Schéma en étoile sous Power Query et 8 mesures DAX.
+            <span class="result">2,40 M€ de CA, 24,6 % de commandes annulées.</span></p>
+          <a class="more" href="https://github.com/Y235TCD/Portfolio#-dashboard-ventes-power-bi" target="_blank" rel="noopener noreferrer">Voir le projet →</a>
+        </article>
+        <article class="project">
+          <span class="meta">Dataviz · R Shiny</span>
+          <h3>Accès aux centres de santé en Nouvelle-Aquitaine</h3>
+          <p>Tableau de bord interactif croisant logements sociaux et centres de santé : distance au plus proche, carte Leaflet, filtres.</p>
+          <a class="more" href="https://github.com/Y235TCD/Portfolio/blob/main/Dashboard%20centres%20de%20sante.Rmd" target="_blank" rel="noopener noreferrer">Voir le code →</a>
+        </article>
+      </div>
+      <p class="center"><a class="btn btn-outline" href="https://github.com/Y235TCD" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i>Tout voir sur GitHub</a></p>
     </section>
 
     <!-- ===== EXPÉRIENCE ===== -->
@@ -353,56 +390,6 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- ===== PROJETS ===== -->
-    <!-- Le site résume l'ensemble des compétences : tous les projets restent ici.
-         La sélection selon l'offre se fait sur le CV. Le GitHub reste la base complète (code, PDF). -->
-    <section id="projets">
-      <h2>Projets</h2>
-      <div class="projects">
-        <article class="project">
-          <span class="meta">Mémoire M1 · R · Économétrie</span>
-          <h3>Chocs pétroliers et risque souverain au Nigeria</h3>
-          <p>60 trimestres (2010-2024), modèle VAR, fonctions de réponse impulsionnelle et décomposition de la variance.
-            <span class="result">L’effet du pétrole sur le spread passe par le canal budgétaire.</span></p>
-          <a class="more" href="https://github.com/Y235TCD/Portfolio/blob/main/Memoire.pdf" target="_blank" rel="noopener noreferrer">Lire le mémoire →</a>
-        </article>
-        <article class="project">
-          <span class="meta">Machine learning · Python</span>
-          <h3>Détection de fraude bancaire</h3>
-          <p>284 807 transactions, 0,17 % de fraudes. SMOTE dans la validation croisée, seuil optimisé.
-            <span class="result">PR-AUC de 0,81 avec XGBoost.</span></p>
-          <a class="more" href="https://github.com/Y235TCD/Portfolio/blob/main/Projet%20kaggle%202.ipynb" target="_blank" rel="noopener noreferrer">Voir le notebook →</a>
-        </article>
-        <article class="project">
-          <span class="meta">Finance quantitative · Excel</span>
-          <h3>Backtesting de stratégies sur Capgemini</h3>
-          <p>Filtres, moyennes mobiles et RSI comparés sur 1 286 jours.
-            <span class="result">RSI : +1 218 € contre +64 € pour les moyennes mobiles.</span></p>
-          <a class="more" href="https://github.com/Y235TCD/Portfolio#-backtesting-capgemini" target="_blank" rel="noopener noreferrer">Voir le projet →</a>
-        </article>
-        <article class="project">
-          <span class="meta">Finance quantitative · R</span>
-          <h3>Rendements boursiers multi-actifs</h3>
-          <p>S&amp;P 500, CAC 40, Orange et Danone sur 5 ans : volatilité, skewness, ratio de Sharpe et optimisation de portefeuille.</p>
-          <a class="more" href="https://github.com/Y235TCD/Portfolio/blob/main/Finance.R" target="_blank" rel="noopener noreferrer">Voir le script →</a>
-        </article>
-        <article class="project">
-          <span class="meta">BI · Power BI</span>
-          <h3>Dashboard de suivi des ventes</h3>
-          <p>Schéma en étoile sous Power Query et 8 mesures DAX.
-            <span class="result">2,40 M€ de CA, 24,6 % de commandes annulées.</span></p>
-          <a class="more" href="https://github.com/Y235TCD/Portfolio#-dashboard-ventes-power-bi" target="_blank" rel="noopener noreferrer">Voir le projet →</a>
-        </article>
-        <article class="project">
-          <span class="meta">Dataviz · R Shiny</span>
-          <h3>Accès aux centres de santé en Nouvelle-Aquitaine</h3>
-          <p>Tableau de bord interactif croisant logements sociaux et centres de santé : distance au plus proche, carte Leaflet, filtres.</p>
-          <a class="more" href="https://github.com/Y235TCD/Portfolio/blob/main/Dashboard%20centres%20de%20sante.Rmd" target="_blank" rel="noopener noreferrer">Voir le code →</a>
-        </article>
-      </div>
-      <p class="center"><a class="btn btn-outline" href="https://github.com/Y235TCD" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i>Tout voir sur GitHub</a></p>
     </section>
 
     <!-- ===== CERTIFICATIONS ===== -->
